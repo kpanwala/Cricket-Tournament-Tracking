@@ -1,70 +1,37 @@
-# Getting Started with Create React App
+1. Required Screens (User Interface)To cover all the functionalities you mentioned, you will need approximately 10-12 core screens.
+A. 
+Tournament & Team Management Dashboard: Overview of ongoing tournaments, upcoming matches, and quick links to create new ones.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Create Tournament Screen: Form to enter tournament name, logo, banner, city, dates, and "Tournament Structure" (Knockout vs. Round Robin).
 
-## Available Scripts
+Team & Player Entry Screen: 
+* Add team names and captains.
+Player profiles: Name, Role (Batsman, Bowler, All-rounder, Wicket-keeper).
+Schedule/Fixtures Screen: Calendar view where you can drag-and-drop teams to specific dates, times, and venues.
 
-In the project directory, you can run:
+B. 
+Live Scoring (The "Admin" Scorer)Match Setup Screen: Before the match starts, select the Playing XI, identify the openers and the opening bowler.
+Main Scoring Dashboard: This is your "Replica" screen. It needs:
+Action Buttons: 0, 1, 2, 3, 4, 6, Wide, No Ball, Bye, Leg Bye, Wicket.
+Strike Toggle: Button to manually change the batsman on strike.
+Wicket Popup: When a wicket falls, a popup to select the "Dismissal Type" (Bowled, Caught, Run Out, etc.) and the "New Batsman.
+"Undo/Edit Ball: Crucial for admins to correct mistakes in real-time.
 
-### `npm start`
+C. Public View & AnalyticsLive Scorecard: Public-facing view of the match ball-by-ball.
+Points Table: Automatically updated table showing Wins, Losses, Points, and NRR.
+Tournament Leaders (Matrix):Orange Cap/Most Runs: Sorted list of top batters.
+Purple Cap/Most Wickets: Sorted list of top bowlers.
+Best Fielder: Based on catches and run-outs.
+MVP (Most Valuable Player): A calculated rank based on a weighted point system (e.g., 1 run = 1 pt, 1 wicket = 20 pts, 1 catch = 5 pts).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+2. The Logic Layer (Rules & NRR)Net Run Rate (NRR) Formula 
+The NRR is the most critical calculation for your points table.
+$$NRR = \left( \frac{\text{Total Runs Scored}}{\text{Total Overs Faced}} \right) - \left( \frac{\text{Total Runs Conceded}}{\text{Total Overs Bowled}} \right)$$
+Important Rule for App Logic: If a team is all out before their allotted overs (e.g., all out in 15 overs in a 20-over match), the calculation must use the full 20 overs for the "Overs Faced" part of the formula.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Match Points Logic
+You should implement a "Tie-Breaker" function:
+Win: 2 Points.
+Loss: 0 Points.
+No Result/Abandoned: 1 Point each.
+Tie: Trigger "Super Over" UI. If Super Over is also a tie, assign 1 point each.
