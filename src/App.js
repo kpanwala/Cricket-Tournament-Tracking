@@ -7,14 +7,14 @@ import Admin from './admin/admin';
 import AddTournamentMain from './admin/addTournament/addTournamentMain';
 import User from './user/user';
 import CreateAccount from './createAccount/createAccount';
-import { SnackbarProvider } from './snackbar/snackbar';
 import AppNavbar from './navbar/navbar';
 import EditTournamentMain from './admin/editTournament/editTournamentMain';
 import ProtectedRoute from './protectedRoute';
 import { useState } from 'react';
 import TournamentDetails from './schedule/tournamentDetails'
 import TournamentList from './schedule/listTournaments';
-import MatchTimeline from './schedule/matchTimeline';
+import MatchTimelineMain from './schedule/matchTimelineMain';
+import { SnackbarProvider } from './snackbar/snackbar';
 // 1. Create a sub-component to handle the location-based logic
 function AppContent() {
     const location = useLocation();
@@ -44,9 +44,10 @@ function AppContent() {
             sessionStorage.setItem('loggedIn', 'false');
         }
 
-        setFormData([
+        setFormData(
+            [
             {
-                "tournamentId": Date.now(),
+                "tournamentId": 1767507688186,
                 "tournamentName": "SSK 7",
                 "type": "Round Robin",
                 "venue": "SMC",
@@ -66,7 +67,7 @@ function AppContent() {
                         "isCaptain": true
                     },
                     {
-                        "id": "1767074450378",
+                        "id": "1767073350379",
                         "name": "Smit",
                         "specialization": "All-Rounder",
                         "runsScored": 0,
@@ -75,16 +76,16 @@ function AppContent() {
                         "isCaptain": false
                     },
                     {
-                        "id": "1767075550378",
+                        "id": "1767073350380",
                         "name": "Prit",
                         "specialization": "Bowler",
                         "runsScored": 0,
                         "catches": 0,
                         "wickets": 0,
-                        "isCaptain": true
+                        "isCaptain": false
                     },
                     {
-                        "id": "1767076650378",
+                        "id": "1767073350381",
                         "name": "Harsh",
                         "specialization": "Bowler",
                         "runsScored": 0,
@@ -93,17 +94,53 @@ function AppContent() {
                         "isCaptain": false
                     },
                     {
-                        "id": "176707750378",
+                        "id": "1767073350382",
                         "name": "Parthik",
                         "specialization": "All-Rounder",
+                        "runsScored": 0,
+                        "catches": 0,
+                        "wickets": 0,
+                        "isCaptain": false
+                    },
+                    {
+                        "id": "101",
+                        "name": "Jayesh",
+                        "specialization": "Wicket Keeper",
                         "runsScored": 0,
                         "catches": 0,
                         "wickets": 0,
                         "isCaptain": true
                     },
                     {
-                        "id": "1767078850378",
-                        "name": "Jayesh",
+                        "id": "102",
+                        "name": "Rahul",
+                        "specialization": "Wicket Keeper",
+                        "runsScored": 0,
+                        "catches": 0,
+                        "wickets": 0,
+                        "isCaptain": false
+                    },
+                    {
+                        "id": "103",
+                        "name": "Bumrah",
+                        "specialization": "Wicket Keeper",
+                        "runsScored": 0,
+                        "catches": 0,
+                        "wickets": 0,
+                        "isCaptain": false
+                    },
+                    {
+                        "id": "104",
+                        "name": "Ravi",
+                        "specialization": "Wicket Keeper",
+                        "runsScored": 0,
+                        "catches": 0,
+                        "wickets": 0,
+                        "isCaptain": false
+                    },
+                    {
+                        "id": "105",
+                        "name": "Kavi",
                         "specialization": "Wicket Keeper",
                         "runsScored": 0,
                         "catches": 0,
@@ -127,7 +164,7 @@ function AppContent() {
                                 "isCaptain": true
                             },
                             {
-                                "id": "1767074450378",
+                                "id": "1767073350378",
                                 "name": "Smit",
                                 "specialization": "All-Rounder",
                                 "runsScored": 0,
@@ -195,6 +232,7 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "League",
                         "date": "2025-11-01",
                         "time": "18:55",
@@ -205,34 +243,55 @@ function AppContent() {
                         "team2wickets": 7,
                         "wonByTeamId": "1",
                         "team1RunsScored": 200,
-                        "timeline": [
-                            // --- OVER 1: Bowler ID 101 ---
-                            { "over": 1, "ball": 1, "batterId": "1", "bowlerId": "101", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Single to third man" },
-                            { "over": 1, "ball": 2, "batterId": "2", "bowlerId": "101", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Beautiful cover drive for FOUR" },
-                            { "over": 1, "ball": 3, "batterId": "2", "bowlerId": "101", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dot ball, solid defense" },
-                            { "over": 1, "ball": 4, "batterId": "2", "bowlerId": "101", "runs": 1, "isExtra": true, "extraType": "wide", "isWicket": false, "wicketType": null, "description": "Wide ball down leg side" },
-                            { "over": 1, "ball": 4, "batterId": "2", "bowlerId": "101", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Massive SIX over long on!" },
-                            { "over": 1, "ball": 5, "batterId": "2", "bowlerId": "101", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dropped into the gap for one" },
-                            { "over": 1, "ball": 6, "batterId": "1", "bowlerId": "101", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "bowled", "description": "OUT! Clean bowled, middle stump uprooted" },
+                        "timeline": {
+                            "firstInnings": [
+                                { "over": 1, "ball": 1, "batterId1": "1767073350378", "batterId2": "1767073350379", "bowlerId": "101", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Single to third man" },
+                                { "over": 1, "ball": 2, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Beautiful cover drive for FOUR" },
+                                { "over": 1, "ball": 3, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dot ball, solid defense" },
+                                { "over": 1, "ball": 4, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 1, "isExtra": true, "extraType": "wide", "isWicket": false, "wicketType": null, "description": "Wide ball down leg side" },
+                                { "over": 1, "ball": 4, "batterId1": "1767073350378", "batterId2": "1767073350379", "bowlerId": "101", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Massive SIX over long on!" },
+                                { "over": 1, "ball": 5, "batterId1": "1767073350378", "batterId2": "1767073350379", "bowlerId": "101", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dropped into the gap for one" },
+                                { "over": 1, "ball": 6, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "bowled", "description": "OUT! Clean bowled, middle stump uprooted" },
 
-                            // --- OVER 2: Bowler ID 102 (Batter 3 comes in for Batter 1) ---
-                            { "over": 2, "ball": 1, "batterId": "2", "bowlerId": "102", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Hard run two" },
-                            { "over": 2, "ball": 2, "batterId": "2", "bowlerId": "102", "runs": 1, "isExtra": true, "extraType": "no-ball", "isWicket": false, "wicketType": null, "description": "Front foot No-ball" },
-                            { "over": 2, "ball": 2, "batterId": "2", "bowlerId": "102", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Free Hit! Smashed for FOUR" },
-                            { "over": 2, "ball": 3, "batterId": "2", "bowlerId": "102", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "caught", "description": "OUT! Caught at deep mid-wicket" },
-                            { "over": 2, "ball": 4, "batterId": "3", "bowlerId": "102", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Defended back to bowler" },
-                            { "over": 2, "ball": 5, "batterId": "3", "bowlerId": "102", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Quick single" },
-                            { "over": 2, "ball": 6, "batterId": "4", "bowlerId": "102", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Keeps the strike with a single" },
+                                { "over": 2, "ball": 1, "batterId1": "1767073350378", "batterId2": "1767073350380", "bowlerId": "102", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Hard run two" },
+                                { "over": 2, "ball": 2, "batterId1": "1767073350378", "batterId2": "1767073350380", "bowlerId": "102", "runs": 1, "isExtra": true, "extraType": "no-ball", "isWicket": false, "wicketType": null, "description": "Front foot No-ball" },
+                                { "over": 2, "ball": 2, "batterId1": "1767073350380", "batterId2": "1767073350378", "bowlerId": "102", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Free Hit! Smashed for FOUR" },
+                                { "over": 2, "ball": 3, "batterId1": "1767073350380", "batterId2": "1767073350378", "bowlerId": "102", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "caught", "description": "OUT! Caught at deep mid-wicket" },
+                                { "over": 2, "ball": 4, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "102", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Defended back to bowler" },
+                                { "over": 2, "ball": 5, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "102", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Quick single" },
+                                { "over": 2, "ball": 6, "batterId1": "1767073350378", "batterId2": "1767073350381", "bowlerId": "102", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Keeps the strike with a single" },
 
-                            // --- OVER 3: Bowler ID 103 (Batter 4 vs Bowler 103) ---
-                            { "over": 3, "ball": 1, "batterId": "4", "bowlerId": "103", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "SIX! Straight back over the bowler" },
-                            { "over": 3, "ball": 2, "batterId": "4", "bowlerId": "103", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "run-out", "description": "OUT! Great throw from the deep, Run Out" },
-                            { "over": 3, "ball": 3, "batterId": "5", "bowlerId": "103", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Edged and goes for FOUR" },
-                            { "over": 3, "ball": 4, "batterId": "5", "bowlerId": "103", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Pushed to long-off for two" },
-                            { "over": 3, "ball": 5, "batterId": "5", "bowlerId": "103", "runs": 1, "isExtra": true, "extraType": "byes", "isWicket": false, "wicketType": null, "description": "Too wide" },
-                            { "over": 3, "ball": 5, "batterId": "5", "bowlerId": "103", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Swing and a miss" },
-                            { "over": 3, "ball": 6, "batterId": "5", "bowlerId": "103", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Finishes with a BOUNDARY!" }
-                        ]
+                                { "over": 3, "ball": 1, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "103", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "SIX! Straight back over the bowler" },
+                                { "over": 3, "ball": 2, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "103", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "run-out", "description": "OUT! Great throw from the deep, Run Out" },
+                                { "over": 3, "ball": 3, "batterId1": "1767073350382", "batterId2": "1767073350378", "bowlerId": "103", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Edged and goes for FOUR" },
+                                { "over": 3, "ball": 4, "batterId1": "1767073350382", "batterId2": "1767073350378", "bowlerId": "103", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Pushed to long-off for two" },
+                                { "over": 3, "ball": 5, "batterId1": "1767073350378", "batterId2": "1767073350382", "bowlerId": "103", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Swing and a miss" },
+                                { "over": 3, "ball": 6, "batterId1": "1767073350378", "batterId2": "1767073350382", "bowlerId": "103", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Finishes with a BOUNDARY!" }
+                            ],
+                            "secondInnings": [
+                                { "over": 1, "ball": 1, "batterId1": "101", "batterId2": "102", "bowlerId": "1767073350382", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Single to third man" },
+                                { "over": 1, "ball": 2, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Beautiful cover drive for FOUR" },
+                                { "over": 1, "ball": 3, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dot ball, solid defense" },
+                                { "over": 1, "ball": 4, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 3, "isExtra": true, "extraType": "wide", "isWicket": false, "wicketType": null, "description": "Wide ball down leg side" },
+                                { "over": 1, "ball": 4, "batterId1": "101", "batterId2": "102", "bowlerId": "1767073350382", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Massive SIX over long on!" },
+                                { "over": 1, "ball": 5, "batterId1": "101", "batterId2": "102", "bowlerId": "1767073350382", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dropped into the gap for one" },
+                                { "over": 1, "ball": 6, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "bowled", "description": "OUT! Clean bowled, middle stump uprooted" },
+
+                                { "over": 2, "ball": 1, "batterId1": "101", "batterId2": "103", "bowlerId": "1767073350379", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Hard run two" },
+                                { "over": 2, "ball": 2, "batterId1": "101", "batterId2": "103", "bowlerId": "1767073350379", "runs": 1, "isExtra": true, "extraType": "no-ball", "isWicket": false, "wicketType": null, "description": "Front foot No-ball" },
+                                { "over": 2, "ball": 2, "batterId1": "103", "batterId2": "101", "bowlerId": "1767073350379", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Free Hit! Smashed for FOUR" },
+                                { "over": 2, "ball": 3, "batterId1": "103", "batterId2": "101", "bowlerId": "1767073350379", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "caught", "description": "OUT! Caught at deep mid-wicket" },
+                                { "over": 2, "ball": 4, "batterId1": "104", "batterId2": "101", "bowlerId": "1767073350379", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Defended back to bowler" },
+                                { "over": 2, "ball": 5, "batterId1": "101", "batterId2": "104", "bowlerId": "1767073350379", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Quick single" },
+                                { "over": 2, "ball": 6, "batterId1": "104", "batterId2": "101", "bowlerId": "1767073350379", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Keeps the strike with a single" },
+
+                                { "over": 3, "ball": 1, "batterId1": "101", "batterId2": "104", "bowlerId": "1767073350380", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "SIX! Straight back over the bowler" },
+                                { "over": 3, "ball": 2, "batterId1": "101", "batterId2": "104", "bowlerId": "1767073350380", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "run-out", "description": "OUT! Great throw from the deep, Run Out" },
+                                { "over": 3, "ball": 3, "batterId1": "105", "batterId2": "104", "bowlerId": "1767073350380", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Edged and goes for FOUR" },
+                                { "over": 3, "ball": 4, "batterId1": "105", "batterId2": "104", "bowlerId": "1767073350380", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Pushed to long-off for two" },
+                                { "over": 3, "ball": 5, "batterId1": "105", "batterId2": "104", "bowlerId": "1767073350380", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Pushed to long-off for two" }
+                            ]
+                        }
                     },
                     {
                         "id": 1766582602783,
@@ -243,14 +302,62 @@ function AppContent() {
                         "type": "League",
                         "date": "2026-01-08",
                         "time": "18:55",
-
+                        "status": "in progress",
                         "totalOvers": 3,
                         "team1RunsScored": 200,
                         "team2RunsScored": 200,
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {
+                            "firstInnings": [
+                                { "over": 1, "ball": 1, "batterId1": "1767073350378", "batterId2": "1767073350379", "bowlerId": "101", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Single to third man" },
+                                { "over": 1, "ball": 2, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Beautiful cover drive for FOUR" },
+                                { "over": 1, "ball": 3, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dot ball, solid defense" },
+                                { "over": 1, "ball": 4, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 1, "isExtra": true, "extraType": "wide", "isWicket": false, "wicketType": null, "description": "Wide ball down leg side" },
+                                { "over": 1, "ball": 4, "batterId1": "1767073350378", "batterId2": "1767073350379", "bowlerId": "101", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Massive SIX over long on!" },
+                                { "over": 1, "ball": 5, "batterId1": "1767073350378", "batterId2": "1767073350379", "bowlerId": "101", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dropped into the gap for one" },
+                                { "over": 1, "ball": 6, "batterId1": "1767073350379", "batterId2": "1767073350378", "bowlerId": "101", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "bowled", "description": "OUT! Clean bowled, middle stump uprooted" },
+
+                                { "over": 2, "ball": 1, "batterId1": "1767073350378", "batterId2": "1767073350380", "bowlerId": "102", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Hard run two" },
+                                { "over": 2, "ball": 2, "batterId1": "1767073350378", "batterId2": "1767073350380", "bowlerId": "102", "runs": 1, "isExtra": true, "extraType": "no-ball", "isWicket": false, "wicketType": null, "description": "Front foot No-ball" },
+                                { "over": 2, "ball": 2, "batterId1": "1767073350380", "batterId2": "1767073350378", "bowlerId": "102", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Free Hit! Smashed for FOUR" },
+                                { "over": 2, "ball": 3, "batterId1": "1767073350380", "batterId2": "1767073350378", "bowlerId": "102", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "caught", "description": "OUT! Caught at deep mid-wicket" },
+                                { "over": 2, "ball": 4, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "102", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Defended back to bowler" },
+                                { "over": 2, "ball": 5, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "102", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Quick single" },
+                                { "over": 2, "ball": 6, "batterId1": "1767073350378", "batterId2": "1767073350381", "bowlerId": "102", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Keeps the strike with a single" },
+
+                                { "over": 3, "ball": 1, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "103", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "SIX! Straight back over the bowler" },
+                                { "over": 3, "ball": 2, "batterId1": "1767073350381", "batterId2": "1767073350378", "bowlerId": "103", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "run-out", "description": "OUT! Great throw from the deep, Run Out" },
+                                { "over": 3, "ball": 3, "batterId1": "1767073350382", "batterId2": "1767073350378", "bowlerId": "103", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Edged and goes for FOUR" },
+                                { "over": 3, "ball": 4, "batterId1": "1767073350382", "batterId2": "1767073350378", "bowlerId": "103", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Pushed to long-off for two" },
+                                { "over": 3, "ball": 5, "batterId1": "1767073350378", "batterId2": "1767073350382", "bowlerId": "103", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Swing and a miss" },
+                                { "over": 3, "ball": 6, "batterId1": "1767073350378", "batterId2": "1767073350382", "bowlerId": "103", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Finishes with a BOUNDARY!" }
+                            ],
+                            "secondInnings": [
+                                { "over": 1, "ball": 1, "batterId1": "101", "batterId2": "102", "bowlerId": "1767073350382", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Single to third man" },
+                                { "over": 1, "ball": 2, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Beautiful cover drive for FOUR" },
+                                { "over": 1, "ball": 3, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dot ball, solid defense" },
+                                { "over": 1, "ball": 4, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 3, "isExtra": true, "extraType": "wide", "isWicket": false, "wicketType": null, "description": "Wide ball down leg side" },
+                                { "over": 1, "ball": 4, "batterId1": "101", "batterId2": "102", "bowlerId": "1767073350382", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Massive SIX over long on!" },
+                                { "over": 1, "ball": 5, "batterId1": "101", "batterId2": "102", "bowlerId": "1767073350382", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Dropped into the gap for one" },
+                                { "over": 1, "ball": 6, "batterId1": "102", "batterId2": "101", "bowlerId": "1767073350382", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "bowled", "description": "OUT! Clean bowled, middle stump uprooted" },
+
+                                { "over": 2, "ball": 1, "batterId1": "101", "batterId2": "103", "bowlerId": "1767073350379", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Hard run two" },
+                                { "over": 2, "ball": 2, "batterId1": "101", "batterId2": "103", "bowlerId": "1767073350379", "runs": 1, "isExtra": true, "extraType": "no-ball", "isWicket": false, "wicketType": null, "description": "Front foot No-ball" },
+                                { "over": 2, "ball": 2, "batterId1": "103", "batterId2": "101", "bowlerId": "1767073350379", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Free Hit! Smashed for FOUR" },
+                                { "over": 2, "ball": 3, "batterId1": "103", "batterId2": "101", "bowlerId": "1767073350379", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "caught", "description": "OUT! Caught at deep mid-wicket" },
+                                { "over": 2, "ball": 4, "batterId1": "104", "batterId2": "101", "bowlerId": "1767073350379", "runs": 2, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Defended back to bowler" },
+                                { "over": 2, "ball": 5, "batterId1": "101", "batterId2": "104", "bowlerId": "1767073350379", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Quick single" },
+                                { "over": 2, "ball": 6, "batterId1": "104", "batterId2": "101", "bowlerId": "1767073350379", "runs": 1, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Keeps the strike with a single" },
+
+                                { "over": 3, "ball": 1, "batterId1": "101", "batterId2": "104", "bowlerId": "1767073350380", "runs": 6, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "SIX! Straight back over the bowler" },
+                                { "over": 3, "ball": 2, "batterId1": "101", "batterId2": "104", "bowlerId": "1767073350380", "runs": 0, "isExtra": false, "extraType": null, "isWicket": true, "wicketType": "run-out", "description": "OUT! Great throw from the deep, Run Out" },
+                                { "over": 3, "ball": 3, "batterId1": "105", "batterId2": "104", "bowlerId": "1767073350380", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Edged and goes for FOUR" },
+                                { "over": 3, "ball": 4, "batterId1": "105", "batterId2": "104", "bowlerId": "1767073350380", "runs": 4, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Pushed to long-off for two" },
+                                { "over": 3, "ball": 5, "batterId1": "105", "batterId2": "104", "bowlerId": "1767073350380", "runs": 0, "isExtra": false, "extraType": null, "isWicket": false, "wicketType": null, "description": "Pushed to long-off for two" }
+                            ]
+                        }
                     },
                     {
                         "id": 1766582616799,
@@ -258,17 +365,17 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "in progress",
                         "type": "League",
                         "date": "2026-01-09",
                         "time": "21:53",
-
                         "totalOvers": 3,
                         "team1RunsScored": 200,
                         "team2RunsScored": 200,
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766544416799,
@@ -276,17 +383,17 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "in progress",
                         "type": "Quarter Final",
                         "date": "2026-01-10",
                         "time": "21:53",
-
                         "totalOvers": 3,
                         "team1RunsScored": 200,
                         "team2RunsScored": 200,
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766512416799,
@@ -294,17 +401,17 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "in progress",
                         "type": "Quarter Final",
                         "date": "2026-01-11",
                         "time": "21:53",
-
                         "totalOvers": 3,
                         "team1RunsScored": 200,
                         "team2RunsScored": 200,
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 176654446799,
@@ -312,17 +419,17 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "in progress",
                         "type": "Semi Final",
                         "date": "2026-01-12",
                         "time": "21:53",
-
                         "totalOvers": 3,
                         "team1RunsScored": 200,
                         "team2RunsScored": 200,
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 17665966799,
@@ -330,17 +437,17 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "in progress",
                         "type": "Semi Final",
                         "date": "2026-01-13",
                         "time": "21:53",
-
                         "totalOvers": 3,
                         "team1RunsScored": 200,
                         "team2RunsScored": 200,
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 56465966799,
@@ -348,25 +455,26 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "in progress",
                         "type": "Final",
                         "date": "2026-01-14",
                         "time": "21:53",
-
                         "totalOvers": 3,
                         "team1RunsScored": 200,
                         "team2RunsScored": 200,
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     }
                 ]
             },
             {
-                "tournamentId": Date.now() + 1,
+                "tournamentId": 1767507688187,
                 "tournamentName": "SSK 6",
                 "type": "Round Robin",
                 "venue": "SMC",
+                "status": "scheduled",
                 "startDate": "2025-01-01",
                 "endDate": "2025-01-22",
                 "noOfTeams": 3,
@@ -451,6 +559,7 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "scheduled",
                         "type": "League",
                         "date": "2025-01-07",
                         "time": "18:55",
@@ -461,7 +570,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766582602783,
@@ -469,6 +578,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "1",
                         "venue": "SMC",
+                        "status": "scheduled",
                         "type": "League",
                         "date": "2025-01-08",
                         "time": "18:55",
@@ -479,7 +589,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766582616799,
@@ -487,6 +597,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "scheduled",
                         "type": "League",
                         "date": "2025-01-09",
                         "time": "21:53",
@@ -497,7 +608,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766544416799,
@@ -505,6 +616,7 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "scheduled",
                         "type": "Quarter Final",
                         "date": "2025-01-10",
                         "time": "21:53",
@@ -515,7 +627,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766512416799,
@@ -523,6 +635,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Quarter Final",
                         "date": "2025-01-11",
                         "time": "21:53",
@@ -533,7 +646,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 176654446799,
@@ -541,6 +654,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Semi Final",
                         "date": "2025-01-12",
                         "time": "21:53",
@@ -551,7 +665,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 17665966799,
@@ -559,6 +673,7 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Semi Final",
                         "date": "2025-01-13",
                         "time": "21:53",
@@ -569,7 +684,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 56465966799,
@@ -577,6 +692,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Final",
                         "date": "2025-01-14",
                         "time": "21:53",
@@ -587,12 +703,12 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     }
                 ]
             },
             {
-                "tournamentId": Date.now() + 2,
+                "tournamentId": 1767507688188,
                 "tournamentName": "IPL 16",
                 "type": "Round Robin",
                 "venue": "India",
@@ -680,6 +796,7 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "League",
                         "date": "2025-11-01",
                         "time": "18:55",
@@ -690,7 +807,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766582602783,
@@ -698,6 +815,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "1",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "League",
                         "date": "2025-01-08",
                         "time": "18:55",
@@ -708,7 +826,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766582616799,
@@ -716,6 +834,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "League",
                         "date": "2025-01-09",
                         "time": "21:53",
@@ -726,7 +845,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766544416799,
@@ -734,6 +853,7 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Quarter Final",
                         "date": "2025-01-10",
                         "time": "21:53",
@@ -744,7 +864,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 1766512416799,
@@ -752,6 +872,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Quarter Final",
                         "date": "2025-01-11",
                         "time": "21:53",
@@ -762,7 +883,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 176654446799,
@@ -770,6 +891,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Semi Final",
                         "date": "2025-01-12",
                         "time": "21:53",
@@ -780,7 +902,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 17665966799,
@@ -788,6 +910,7 @@ function AppContent() {
                         "team1Id": "1",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Semi Final",
                         "date": "2025-01-13",
                         "time": "21:53",
@@ -798,7 +921,7 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     },
                     {
                         "id": 56465966799,
@@ -806,6 +929,7 @@ function AppContent() {
                         "team1Id": "2",
                         "team2Id": "0",
                         "venue": "SMC",
+                        "status": "completed",
                         "type": "Final",
                         "date": "2025-01-14",
                         "time": "21:53",
@@ -816,11 +940,12 @@ function AppContent() {
                         "team1wickets": 5,
                         "team2wickets": 7,
                         "wonByTeamId": "1",
-                        "timeline": []
+                        "timeline": {}
                     }
                 ]
             }
-        ]);
+        ]
+    );
     }, []);
 
 
@@ -845,7 +970,7 @@ function AppContent() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/createAccount" element={<CreateAccount />} />
                 <Route path="/tournamentDetails/:id" element={<TournamentDetails formData={formData} />} />
-                <Route path="/tournamentDetails/:tournamentId/matchTimeline/:matchId" element={<MatchTimeline formData={formData} />} />
+                <Route path="/tournamentDetails/:tournamentId/matchTimeline/:matchId" element={<MatchTimelineMain formData={formData} />} />
                 <Route path="/tournaments" element={<TournamentList formData={formData} />} />
 
                 <Route element={<ProtectedRoute adminOnly={false} />}>

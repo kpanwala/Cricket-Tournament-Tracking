@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Stepper from '../../stepper/stepper';
 import AddTournamentContent from '../addTournament/addTournamentContent/addTournamentContent';
 import { useSnackbar } from '../../snackbar/snackbar';
-import { isStepValid, showErrorPerStep } from '../../helperFunctions';
+import { isStepValid, getErrorMessage } from '../../helperFunctions';
 
 const EditTournamentMain = ({ formData, updateParentFormData }) => {
     // 1. Local state to manage which tournament is being edited
@@ -68,7 +68,8 @@ const EditTournamentMain = ({ formData, updateParentFormData }) => {
             setSelectedTournament(null);
         }
         else{
-            showErrorPerStep(result[0]);
+            const message = getErrorMessage(result[0]);
+            showSnackbar(message, 'error');
         }
     };
 

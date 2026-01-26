@@ -1,0 +1,161 @@
+.on-strike{
+    background-color: rgb(231 239 233 / 85%);
+}
+
+/* Container with subtle shadow border */
+.scorecard-container {
+    max-width: 800px;
+    margin: 20px auto;
+    font-family: sans-serif;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  /* Interactive Tabs */
+  .scorecard-tabs {
+    display: flex;
+    border-bottom: 2px solid #eee;
+  }
+  
+  .scorecard-tab {
+    flex: 1;
+    padding: 15px;
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .scorecard-tab.active {
+    color: green;
+    font-weight: bold;
+    border-bottom: 3px solid green;
+  }
+  
+  /* Tables */
+  .scorecard-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .header-row {
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .scorecard-th {
+    padding: 10px;
+    font-size: 11px;
+    color: #777;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  .scorecard-row {
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  /* Player Profile Area */
+  .player-cell {
+    padding: 12px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .avatar-bat {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #adceab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  
+  .avatar-bowl {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #c8c2e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  
+  .player-name {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  
+  .strike-mark {
+    margin-left: 4px;
+    color: #e53e3e;
+    font-weight: bold;
+  }
+  
+  .dismissal-text {
+    font-size: 12px;
+    color: #718096;
+    font-style: italic;
+  }
+  
+  /* Cells */
+  .stat-cell {
+    text-align: center;
+    font-size: 13px;
+    color: #4a5568;
+    padding: 10px;
+  }
+  
+  .stat-cell-bold {
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px;
+  }
+  
+  /* Summary Sections */
+  .summary-row {
+    display: flex;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+  }
+  
+  .summary-label {
+    width: 120px;
+    font-weight: bold;
+  }
+  
+  .summary-value {
+    flex: 1;
+  }
+  
+  .fow-section {
+    padding: 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .fow-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .fow-list {
+    color: #4a5568;
+  }
+  
+  .fow-item {
+    margin-right: 8px;
+  }

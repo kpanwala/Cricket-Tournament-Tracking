@@ -57,7 +57,7 @@ const AddPlayerDetails = ({ data, update }) => {
         })
     
         // 3. Update the team-level captain name (optional, but good for quick access)
-        updatedTeams[teamIndex].captain = isChecked ? updatedPlayers[playerIndex].name : "";
+        updatedTeams[teamIndex].captain = isChecked ? updatedPlayers[playerIndex].id : "";
         
         // 4. Put the updated players back into the team
         updatedTeams[teamIndex].players = updatedPlayers;

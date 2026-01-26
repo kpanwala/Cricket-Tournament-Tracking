@@ -1,0 +1,54 @@
+.scorecard-card {
+    max-width: 600px;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+    box-shadow: 0 5px 8px 4px rgba(0, 0, 0, 0.1), 0 3px 8px 1px rgba(0, 0, 0, 0.06);
+    background-color: #cdd9c6;
+}
+
+.flag-circle {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.vs-pill {
+    background: #ffffff;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #999;
+    border: 1px solid #eee;
+    z-index: 1;
+}
+
+.live-dot {
+    height: 12px;
+    width: 12px;
+    background-color: #59b288;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px #59b288;
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+
+.x-small {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.bg-success-soft {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.flex-1 {
+    flex: 1;
+}

@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import Stepper from "../../stepper/stepper";
 import AddTournamentContent from "./addTournamentContent/addTournamentContent";
 import './addTournamentMain.css';
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useSnackbar } from "../../snackbar/snackbar";
-import { isStepValid, showErrorPerStep} from "../../helperFunctions";
+import { isStepValid, getErrorMessage} from "../../helperFunctions";
 
 const AddTournamentMain = ({ formData, updateFormData }) => {
     let steps = ["Tournament", "Teams", "Player", "Match Schedule"];
@@ -50,7 +50,7 @@ const AddTournamentMain = ({ formData, updateFormData }) => {
     const nextStep = () => {
         let checkValidity = isStepValid(localForm, currentStep);
         console.log(checkValidity);
-        
+
         if (checkValidity[1]) {
             console.log(currentStep);
             if(currentStep==2){
@@ -59,12 +59,14 @@ const AddTournamentMain = ({ formData, updateFormData }) => {
             
             if (currentStep < noOfSteps) setCurrentStep(prev => prev + 1);
             else if (currentStep == noOfSteps) {
-                if(formData.every((e)=> e.tournamentId!=localForm.tournamentId)) updateFormData(...formData, localForm);
+                if(formData.every((e)=> e.tournamentId!=localForm.tournamentId)) updateFormData([...formData, localForm]);
                 showSnackbar("Tournament created successfully", "success");
                 navigate('/admin', { replace: true });
             }
         } else {
-            showErrorPerStep(checkValidity[0]);
+            const message = getErrorMessage(checkValidity[0]);
+            showSnackbar(message, 'error');
+            
         }
     };
 
@@ -154,7 +156,7 @@ const AddTournamentMain = ({ formData, updateFormData }) => {
                         disabled={!isStepValid(localForm, currentStep)}
                         style={{ opacity: isStepValid(localForm, currentStep) ? 1 : 0.5 }}
                     >
-                        {currentStep === noOfSteps ? 'Finish' : 'Next →'}
+                        {currentStep === noOfSteps ? 'Save' : 'Next →'}
                     </button>
                 </div>
             </>
